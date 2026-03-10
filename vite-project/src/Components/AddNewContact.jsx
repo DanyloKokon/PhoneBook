@@ -1,49 +1,49 @@
 import React from "react";
-export default class AddNewContact extends React.Component {
+export function AddNewContact({ onAddContact }) {
+    const [inputText, setInputText] = React.useState('');
+    const [inputNum, setInputNum] = React.useState('');
 
-    state = {
-        InputText: '',
-        InputNum:''
-    }
+    const handleInputChangeText = (e) => {
+        setInputText(e.target.value);
+    };
 
+    const handleInputChangeNum = (e) => {
+        setInputNum(e.target.value);
+    };
 
-    handleInputChangeText = (e) => {
-        this.setState({ InputText: e.target.value });
-    }
-
-    handleInputChangeNum = (e) => {
-        this.setState({ InputNum: e.target.value });
-    }
-
-    handelSubmit = (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
-        this.props.onAddContact(this.state.InputText, this.state.InputNum);
-        this.setState({ InputText: '' });
-        this.setState({InputNum: '' });
-    }
+        onAddContact(inputText, inputNum);
+        setInputText('');
+        setInputNum('');
+    };
 
-
-    render() {
-       return <form action="submit" onSubmit={this.handelSubmit}>
+    return (
+        <form onSubmit={handleSubmit}>
             <input
                 type="text"
                 name="name"
-                pattern="^[a-zA-Zа-яА-Я]+(([' -][a-zA-Zа-яА-Я ])?[a-zA-Zа-яА-Я]*)*$"
+                
                 title="Name may contain only letters, apostrophe, dash and spaces. For example Adrian, Jacob Mercer, Charles de Batz de Castelmore d'Artagnan"
-                onChange={this.handleInputChangeText}
+                value={inputText}
+                onChange={handleInputChangeText}
                 required
             />
 
             <input
                 type="tel"
                 name="number"
-                pattern="\+?\d{1,4}?[-.\s]?\(?\d{1,3}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}"
+               
                 title="Phone number must be digits and can contain spaces, dashes, parentheses and can start with +"
-                onChange={this.handleInputChangeNum}
+                value={inputNum}
+                onChange={handleInputChangeNum}
                 required
             />
 
             <button type="submit">Add</button>
         </form>
-    }
+    );
 }
+
+
+   

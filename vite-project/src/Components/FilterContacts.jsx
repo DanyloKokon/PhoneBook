@@ -1,25 +1,27 @@
 import React from "react";
-export default class FilterComp extends React.Component {
-    state = {
-        filter: ''
-        
-    }
+export function FilterComp({ filter, onFilterChange }) {
+    const [inputFilter, setInputFilter] = React.useState(filter);
 
+    const handleFilterChange = (e) => {
+        setInputFilter(e.target.value);
+    };
 
+    const handleBlur = () => {
+        onFilterChange(inputFilter);
+    };
 
-    handelChange = (e) => {
-        this.setState({ filter: e.target.value });
-    }
-
-    onFilterChange = (e) => {
-        this.props.onFilterChange(this.state.filter);
-    }
-
-    render() {
-        return (
-             <form action="">
-                <input type="text" value={this.state.filter} onChange={this.handelChange} onBlur={this.onFilterChange} />
-             </form>
-        );
-    }
+    return (
+        <form action="">
+            <input
+                type="text"
+                value={inputFilter}
+                onChange={handleFilterChange}
+                onBlur={handleBlur}
+            />
+        </form>
+    );
 }
+
+
+
+   
