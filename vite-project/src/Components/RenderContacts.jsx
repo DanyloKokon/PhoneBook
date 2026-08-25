@@ -1,14 +1,16 @@
 import React from "react";
+import { useSelector } from "react-redux";
+
 export function RenderContact(props) {
 
+    const { contacts } = useSelector((state) => state.contacts)
 
 
-    
 
 
 
     return <ul>
-        {props.contacts.map(contact => (
+        {contacts.map(contact => (
 
             <li key={contact.id}>
 

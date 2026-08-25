@@ -1,7 +1,12 @@
 import React from "react";
+import { useDispatch } from 'react-redux'
+import { addContact } from "../redux/reducer";
+import { nanoid } from "@reduxjs/toolkit";
 export function AddNewContact({ onAddContact }) {
     const [inputText, setInputText] = React.useState('');
     const [inputNum, setInputNum] = React.useState('');
+
+    const dispatch = useDispatch()
 
     const handleInputChangeText = (e) => {
         setInputText(e.target.value);
@@ -13,6 +18,10 @@ export function AddNewContact({ onAddContact }) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        dispatch(addContact({name: inputText,
+            number: inputNum,
+            id: nanoid(),
+        }))
         onAddContact(inputText, inputNum);
         setInputText('');
         setInputNum('');
