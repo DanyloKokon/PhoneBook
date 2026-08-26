@@ -1,6 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { rootReducer } from "./reducer";
+import { contactsReducer } from "./reducer";
+import { userReducer } from "./users";
 
 export const store = configureStore({
-	reducer: rootReducer,
+  reducer: {
+    contacts: contactsReducer,
+    user: userReducer,
+  },
 });

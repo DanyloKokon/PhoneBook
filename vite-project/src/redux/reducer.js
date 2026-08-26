@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice, combineReducers } from "@reduxjs/toolkit";
+import { createSlice, combineReducers } from "@reduxjs/toolkit";
 
 const contactsSlice = createSlice({
     name: "items",
@@ -6,21 +6,19 @@ const contactsSlice = createSlice({
         contacts: [],
     },
     reducers: {
-        addContact(state, action ){
-                state.contacts.push(action.payload)
-
+        addContact(state, action) {
+            state.contacts.push(action.payload);
+        },
+        deleteContact(state, action) {
+            state.contacts = state.contacts.filter((contact) => action.payload !== contact.id);
+        },
     },
-    deleteContact(state, action){
-        state.filter((contact) => {
-      return action.payload !== contact.id
-    })
-    },
-},
 });
 
-export const {addContact, deleteContact} = contactsSlice.actions
+export const { addContact, deleteContact } = contactsSlice.actions;
+
+export const contactsReducer = contactsSlice.reducer;
 
 export const rootReducer = combineReducers({
-  contacts: contactsSlice.reducer,
-  
+  contacts: contactsReducer,
 });

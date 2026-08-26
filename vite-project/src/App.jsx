@@ -1,60 +1,19 @@
-import { useState, useEffect } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
-import React from 'react'
-import { AddNewContact } from './Components/AddNewContact'
-import { RenderContact } from './Components/RenderContacts'
-import { FilterComp } from './Components/FilterContacts'
+
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Contacts from './pages/Contacts';
+import SingUp from './pages/Sing-up';
+
 
 function App() {
-  const [contacts, setContacts] = useState(() => {
-    const savedContacts = localStorage.getItem('contacts');
-    return savedContacts ? JSON.parse(savedContacts) : [];
-  })
+  
 
-  const [filter, setFilter] = useState('')
-
-
-
-  useEffect(() => {
-    localStorage.setItem('contacts', JSON.stringify(contacts))
-  }, [contacts])
-
-
-  const AddContact = (name, tel) => {
-    const newContact = {
-      id: Date.now(),
-      name: name,
-      number: tel
-    }
-
-    setContacts([...contacts, newContact])
-  }
-
-  const DeleteContact = (id) => {
-    setContacts(contacts.filter((contact) => {
-      return id !== contact.id
-    }))
-  }
-
-  const VisibleContacts = (filt) => {
-    return contacts.filter((contact) => {
-
-      return contact.name.includes(filt)
-
-    })
-  }
-
-
-
-
-
-  return <>
-    <AddNewContact onAddContact={AddContact} />
-    <RenderContact DeleteContact={DeleteContact} contacts={VisibleContacts(filter)} />
-    <FilterComp filter={filter} onFilterChange={(filter) => setFilter(filter)} />
-  </>
+  return <BrowserRouter>
+    <Routes>
+      <Route path="/contacts" element={<Contacts/>}/>
+      <Route path="/contacts/sing-up" element={<SingUp/>} />
+    </Routes>
+  </BrowserRouter>
 
 
 }
